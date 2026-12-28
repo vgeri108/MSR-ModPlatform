@@ -1,4 +1,5 @@
 using MinesweeperCore;
+using System.Globalization;
 
 namespace MinesweeperModAPI.Interfaces;
 
@@ -7,6 +8,7 @@ public interface IModContext
     Game Game { get; }
 
     IModManager ModManager { get; }
+    CultureInfo Language { get; }
 
     void Draw();
 

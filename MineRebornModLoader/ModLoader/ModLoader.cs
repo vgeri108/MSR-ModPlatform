@@ -1,10 +1,11 @@
-using System.Reflection;
 using MinesweeperCore;
 using MinesweeperModAPI.Interfaces;
+using MinesweeperModAPI.Models;
 using MinesweeperModLoader.Loading;
 using MinesweeperModLoader.Models;
 using MinesweeperModLoader.Runtime;
-using MinesweeperModAPI.Models;
+using System.Globalization;
+using System.Reflection;
 
 namespace MinesweeperModLoader;
 
@@ -17,6 +18,7 @@ public sealed class ModLoader : IModManager
     public void LoadMods(
         string modsDirectory,
         Game game,
+        CultureInfo language,
         Action draw,
         Action handleGameOver,
         Action<string> loadGame,
@@ -28,7 +30,7 @@ public sealed class ModLoader : IModManager
         {
             try
             {
-                LoadMod(dllPath, game, draw, handleGameOver, loadGame, addMenuItem);
+                LoadMod(dllPath, game, language, draw, handleGameOver, loadGame, addMenuItem);
             }
             catch (Exception ex)
             {
@@ -53,6 +55,7 @@ public sealed class ModLoader : IModManager
     private void LoadMod(
         string dllPath,
         Game game,
+        CultureInfo language,
         Action draw,
         Action handleGameOver,
         Action<string> loadGame,
@@ -95,6 +98,7 @@ public sealed class ModLoader : IModManager
 
                 ModContext context = new(
                     game,
+                    language,
                     draw,
                     handleGameOver,
                     loadGame,
